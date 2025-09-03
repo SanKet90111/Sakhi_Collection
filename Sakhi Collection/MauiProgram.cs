@@ -1,0 +1,29 @@
+﻿using Microsoft.Extensions.Logging;
+using QuestPDF.Infrastructure;   // ✅ हे namespace add कर
+
+namespace Sakhi_Collection
+{
+    public static class MauiProgram
+    {
+        public static MauiApp CreateMauiApp()
+        {
+            // ✅ QuestPDF License सेट करा
+            QuestPDF.Settings.License = LicenseType.Community;
+
+            var builder = MauiApp.CreateBuilder();
+            builder
+                .UseMauiApp<App>()
+                .ConfigureFonts(fonts =>
+                {
+                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                });
+
+#if DEBUG
+            builder.Logging.AddDebug();
+#endif
+
+            return builder.Build();
+        }
+    }
+}

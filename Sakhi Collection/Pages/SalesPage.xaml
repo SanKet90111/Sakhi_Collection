@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=netstandard"
+             x:Class="Sakhi_Collection.Pages.SalesPage"
+             Title="🧾 Sales">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Header -->
+            <Label Text="🧾  INVOICE"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#FF6347"
+                   HorizontalOptions="Center" />
+
+            <!-- Date -->
+            <Label Text="Date" FontAttributes="Bold"/>
+            <DatePicker x:Name="SaleDatePicker"
+                        Format="dd-MM-yyyy"
+                        MaximumDate="{x:Static sys:DateTime.Today}" />
+
+            <!-- Payment Status -->
+            <Label Text="Payment Status" FontAttributes="Bold"/>
+            <Picker x:Name="PaymentStatusPicker"
+                    Title="Select Payment Status">
+                <Picker.Items>
+                    <x:String>Cash</x:String>
+                    <x:String>Online</x:String>
+                    <x:String>Pending</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- Customer Info -->
+            <Label Text="Customer Name *" FontAttributes="Bold"/>
+            <Entry x:Name="CustomerNameEntry" Placeholder="Enter full name" MaxLength="50" />
+
+            <Label Text="Contact Number (10 digits)" FontAttributes="Bold"/>
+            <Entry x:Name="ContactEntry" Placeholder="e.g. 9876543210" MaxLength="10" Keyboard="Telephone" />
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,5,0,5" />
+
+            <!-- Product Inputs -->
+            <Grid ColumnSpacing="8" RowSpacing="5" Padding="5" BackgroundColor="Grey">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+
+                <Entry x:Name="ProductIdEntry" Placeholder="Product ID" Unfocused="OnProductIdOrNameUnfocused" />
+                <Entry x:Name="ProductNameEntry" Grid.Column="1" Placeholder="Product Name" Unfocused="OnProductIdOrNameUnfocused" />
+                <Entry x:Name="MRPEntry" Grid.Column="2" Placeholder="MRP ₹" Keyboard="Numeric" TextChanged="OnDiscountChanged" />
+                <Entry x:Name="DiscountEntry" Grid.Column="3" Placeholder="Disc %" Keyboard="Numeric" MaxLength="3" TextChanged="OnDiscountChanged" />
+                <Entry x:Name="QuantityEntry" Grid.Column="4" Placeholder="Qty" Keyboard="Numeric" Text="1" />
+                <Entry x:Name="FinalAmountEntry" Grid.Column="5" IsReadOnly="True" Placeholder="Final ₹" />
+            </Grid>
+
+            <!-- Add Button -->
+            <Button Text="➕ Add Item"
+                    Clicked="OnAddItemClicked"
+                    BackgroundColor="#8E44AD"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="45"
+                    Margin="0,10,0,0" />
+
+            <!-- Bill Items Section -->
+            <Label Text="🧾 Bill Items"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0" />
+
+            <!-- Table Headers -->
+            <Grid BackgroundColor="#333" Padding="5" ColumnSpacing="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="90"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Text="ID" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="Name" TextColor="White" FontAttributes="Bold" Grid.Column="1" />
+                <Label Text="MRP ₹" TextColor="White" FontAttributes="Bold" Grid.Column="2" />
+                <Label Text="Disc (%)" TextColor="White" FontAttributes="Bold" Grid.Column="3" />
+                <Label Text="Qty" TextColor="White" FontAttributes="Bold" Grid.Column="4" />
+                <Label Text="Final ₹" TextColor="White" FontAttributes="Bold" Grid.Column="5" />
+                <Label Text="Actions" TextColor="White" FontAttributes="Bold" Grid.Column="6" HorizontalOptions="Center" />
+            </Grid>
+
+            <!-- Bill Items List -->
+            <ScrollView Orientation="Horizontal">
+                <CollectionView x:Name="SaleItemsCollectionView"
+                                HeightRequest="300"
+                                ItemsLayout="VerticalList">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnSpacing="10" Padding="5">
+                                <Grid.Background>
+                                    <SolidColorBrush Color="{Binding AlternatingRowColor}" />
+                                </Grid.Background>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Label Text="{Binding ProductId}" HorizontalOptions="Center" />
+                                <Label Text="{Binding ProductName}" Grid.Column="1" LineBreakMode="WordWrap" />
+                                <Label Text="{Binding MRP, StringFormat='₹{0:F2}'}" Grid.Column="2" />
+                                <Label Text="{Binding Discount, StringFormat='{0}%'}" Grid.Column="3" />
+                                <Label Text="{Binding Quantity}" Grid.Column="4" />
+                                <Label Text="{Binding FinalAmount, StringFormat='₹{0:F2}'}" Grid.Column="5" />
+
+                                <HorizontalStackLayout Grid.Column="6" HorizontalOptions="Center" Spacing="5">
+                                    <Button Text="✏️" BackgroundColor="#FDCB9E" WidthRequest="35" FontSize="12" Clicked="OnEditItemClicked" CommandParameter="{Binding}" />
+                                    <Button Text="🗑" BackgroundColor="DarkRed" TextColor="White" WidthRequest="35" FontSize="12" Clicked="OnDeleteItemClicked" CommandParameter="{Binding}" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </ScrollView>
+
+            <!-- Total -->
+            <Frame Padding="10" BackgroundColor="#E8F5E9" CornerRadius="8" Margin="0,10,0,0">
+                <Label x:Name="totalAmountLabel"
+                       Text="Total: ₹0.00"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="Green"
+                       HorizontalOptions="Center" />
+            </Frame>
+
+            <!-- Save, Export, Print Buttons -->
+            <Grid ColumnSpacing="10" Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Text="💾 Save"
+                        BackgroundColor="#27AE60"
+                        TextColor="White"
+                        Clicked="OnSaveSaleClicked"
+                        CornerRadius="8"
+                        HeightRequest="45" />
+
+                <Button Text="📤 Export"
+                        Grid.Column="1"
+                        BackgroundColor="#2980B9"
+                        TextColor="White"
+                        Clicked="OnExportClicked"
+                        CornerRadius="8"
+                        HeightRequest="45" />
+
+                <Button Text="🖨 Print"
+                        Grid.Column="2"
+                        BackgroundColor="#E67E22"
+                        TextColor="White"
+                        Clicked="OnPrintClicked"
+                        CornerRadius="8"
+                        HeightRequest="45" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

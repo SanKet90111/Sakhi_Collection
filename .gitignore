@@ -1,0 +1,21 @@
+# Build and user-specific files
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET MAUI build outputs
+platforms/android/
+platforms/ios/
+platforms/maccatalyst/
+platforms/windows/AppPackages/
+platforms/windows/bin/
+platforms/windows/obj/
+
+# Other
+*.db
+*.db-shm
+*.db-wal

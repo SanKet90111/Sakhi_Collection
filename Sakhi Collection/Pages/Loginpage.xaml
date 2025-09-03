@@ -1,0 +1,87 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sakhi_Collection.Pages.LoginPage"
+             BackgroundColor="White"
+             Title="Login">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="CenterAndExpand">
+
+                <!-- Top Image -->
+                <Image Source="sakhicollection_home.jpeg"
+       HeightRequest="200"
+       Aspect="AspectFit"
+       HorizontalOptions="Center" />
+
+
+                <!-- Title -->
+                <Label Text="Sakhi Collection"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       TextColor="DarkMagenta"
+                       HorizontalOptions="Center" />
+
+                <!-- Username Entry -->
+                <Frame CornerRadius="10" Padding="10" HasShadow="True" BorderColor="#D3D3D3">
+                    <Entry x:Name="usernameEntry"
+                           Placeholder="Username"
+                           TextColor="White"
+                           BackgroundColor="Transparent" />
+                </Frame>
+
+                <!-- Password Entry -->
+                <Frame CornerRadius="10" Padding="10" HasShadow="True" BorderColor="#D3D3D3">
+                    <Entry x:Name="passwordEntry"
+                           Placeholder="Password"
+                           IsPassword="True"
+                           TextColor="White"
+                           BackgroundColor="Transparent" />
+                </Frame>
+
+                <!-- Login Button -->
+                <Button Text="🔐 Login"
+        Clicked="OnLoginClicked"
+        BackgroundColor="#957DAD"
+        TextColor="White"
+        FontAttributes="Bold"
+        HeightRequest="50"
+        CornerRadius="10">
+                    <Button.Shadow>
+                        <Shadow Brush="Black" Offset="5,5" Radius="8" Opacity="0.4" />
+                    </Button.Shadow>
+                </Button>
+
+
+                <!-- Error Label -->
+                <Label x:Name="errorLabel"
+                       Text=""
+                       IsVisible="False"
+                       TextColor="Red"
+                       FontAttributes="Italic"
+                       HorizontalOptions="Center" />
+
+                <!-- Forgot Password -->
+                <Label Text="Forgot Password?"
+                       TextColor="Blue"
+                       HorizontalOptions="Center"
+                       TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnForgotPasswordTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <!-- Spacer -->
+                <BoxView HeightRequest="40"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Right Signature -->
+        <Label Text="© Sanket Magdum | Sakhi Collection v1.0"
+               FontSize="10"
+               TextColor="Gray"
+               HorizontalOptions="End"
+               VerticalOptions="End"
+               Margin="10" />
+    </Grid>
+</ContentPage>

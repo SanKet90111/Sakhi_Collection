@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sakhi_Collection.Pages.ProductPage"
+             Title="🛍️ Products"
+             BackgroundColor="#F7F7F9">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Header -->
+                <Label Text="Add / Update Product"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#5B2C6F"
+                       HorizontalOptions="Center" />
+
+                <!-- Search -->
+                <Frame Padding="10" Margin="0,6,0,0" BackgroundColor="White" HasShadow="True" CornerRadius="12">
+                    <Entry x:Name="searchEntry"
+                           Placeholder="🔍 Search by Product Name"
+                           TextChanged="OnSearchTextChanged"
+                           BackgroundColor="Transparent"
+                           TextColor="Black" />
+                </Frame>
+
+                <!-- Form Card -->
+                <Frame Padding="14" BackgroundColor="White" HasShadow="True" CornerRadius="16">
+                    <VerticalStackLayout Spacing="10">
+
+                        <Entry x:Name="ProductNameEntry"
+                               Placeholder="Product Name"
+                               BackgroundColor="#F3F4F6"
+                               TextColor="Black"
+                               ClearButtonVisibility="WhileEditing"/>
+
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Entry x:Name="priceEntry"
+                                   Grid.Column="0"
+                                   Placeholder="Wholesale Price"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="#F3F4F6"
+                                   TextColor="Black"/>
+
+                            <Entry x:Name="stockEntry"
+                                   Grid.Column="1"
+                                   Placeholder="Stock"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="#F3F4F6"
+                                   TextColor="Black"/>
+                        </Grid>
+
+                        <Entry x:Name="mrpEntry"
+                               Placeholder="MRP"
+                               Keyboard="Numeric"
+                               BackgroundColor="#F3F4F6"
+                               TextColor="Black"/>
+
+                        <Button Text="💾 Save"
+                                Clicked="OnSaveClicked"
+                                BackgroundColor="#7E57C2"
+                                TextColor="White"
+                                CornerRadius="12"
+                                HeightRequest="44" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- List Title -->
+                <Label Text="Available Products"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#34495E"
+                       Margin="0,10,0,4" />
+
+                <!-- Table Card -->
+                <Frame Padding="0" BackgroundColor="White" HasShadow="True" CornerRadius="16">
+
+                    <!-- Use a grid so header stays fixed and body scrolls -->
+                    <Grid RowDefinitions="Auto,*">
+
+                        <!-- FIXED HEADER (same column widths as body) -->
+                        <Grid Grid.Row="0" BackgroundColor="#EFEFEF" Padding="12" ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="120"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Grid.Column="0" Text="ID"
+                                   FontAttributes="Bold" TextColor="Black"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="1" Text="Product Name"
+                                   FontAttributes="Bold" TextColor="Black"
+                                   VerticalOptions="Center" HorizontalOptions="Start"/>
+                            <Label Grid.Column="2" Text="Price"
+                                   FontAttributes="Bold" TextColor="Black"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="3" Text="Stock"
+                                   FontAttributes="Bold" TextColor="Black"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="4" Text="MRP"
+                                   FontAttributes="Bold" TextColor="Black"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                            <Label Grid.Column="5" Text="Actions"
+                                   FontAttributes="Bold" TextColor="Black"
+                                   VerticalOptions="Center" HorizontalOptions="Center"/>
+                        </Grid>
+
+                        <!-- SCROLLABLE BODY -->
+                        <CollectionView x:Name="productsList"
+                                        Grid.Row="1"
+                                        SelectionMode="None"
+                                        HeightRequest="320">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Stroke="LightGray" StrokeThickness="0.5" Margin="0,-1,0,0">
+                                        <Grid Padding="12" ColumnSpacing="10" BackgroundColor="White">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="70"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="80"/>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="120"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- ID -->
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding Id}"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"
+                                                   FontSize="14"
+                                                   TextColor="#2C3E50"/>
+
+                                            <!-- Product Name -->
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding Name}"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Start"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="2"
+                                                   FontSize="14"
+                                                   TextColor="#2C3E50"/>
+
+                                            <!-- Price -->
+                                            <Label Grid.Column="2"
+                                                   Text="{Binding Price, StringFormat='₹{0:F2}'}"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"
+                                                   FontSize="14"
+                                                   TextColor="#2C3E50"/>
+
+                                            <!-- Stock -->
+                                            <Label Grid.Column="3"
+                                                   Text="{Binding Stock}"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"
+                                                   FontSize="14"
+                                                   TextColor="#2C3E50"/>
+
+                                            <!-- MRP -->
+                                            <Label Grid.Column="4"
+                                                   Text="{Binding MRP, StringFormat='₹{0:F2}'}"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"
+                                                   FontSize="14"
+                                                   TextColor="#2C3E50"/>
+
+                                            <!-- Actions -->
+                                            <HorizontalStackLayout Grid.Column="5"
+                                                                   HorizontalOptions="Center"
+                                                                   VerticalOptions="Center"
+                                                                   Spacing="8">
+                                                <Button Text="✏️"
+                                                        BackgroundColor="#FDCB9E"
+                                                        TextColor="Black"
+                                                        WidthRequest="38"
+                                                        HeightRequest="34"
+                                                        CornerRadius="10"
+                                                        FontSize="12"
+                                                        Clicked="OnEditClicked"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Text="🗑"
+                                                        BackgroundColor="#E74C3C"
+                                                        TextColor="White"
+                                                        WidthRequest="38"
+                                                        HeightRequest="34"
+                                                        CornerRadius="10"
+                                                        FontSize="12"
+                                                        Clicked="OnDeleteClicked"
+                                                        CommandParameter="{Binding}" />
+                                            </HorizontalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Frame>
+
+                <!-- Export Button -->
+                <Button Text="📤 Export to Excel"
+                        BackgroundColor="#27AE60"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="44"
+                        Clicked="OnExportClicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
